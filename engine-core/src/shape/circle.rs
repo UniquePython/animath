@@ -5,10 +5,18 @@ pub(crate) struct Circle {
 
 impl Circle {
     pub(crate) const fn new(radius: f64) -> Self {
+        assert!(radius >= 0.0);
+
         Self { radius }
     }
 
     pub(crate) const fn radius(&self) -> f64 {
         self.radius
+    }
+}
+
+impl Default for Circle {
+    fn default() -> Self {
+        Self::new(1.0)
     }
 }
