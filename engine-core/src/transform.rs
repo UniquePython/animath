@@ -2,7 +2,7 @@ use crate::angle::Angle;
 use crate::vec2::Vec2;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) struct Transform {
+pub struct Transform {
     position: Vec2,
     rotation: Angle,
     scale: Vec2,
@@ -17,15 +17,15 @@ impl Transform {
         }
     }
 
-    pub(crate) const fn position(&self) -> Vec2 {
+    pub const fn position(&self) -> Vec2 {
         self.position
     }
 
-    pub(crate) const fn rotation(&self) -> Angle {
+    pub const fn rotation(&self) -> Angle {
         self.rotation
     }
 
-    pub(crate) const fn scale(&self) -> Vec2 {
+    pub const fn scale(&self) -> Vec2 {
         self.scale
     }
 

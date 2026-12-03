@@ -1,5 +1,5 @@
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) struct Rectangle {
+pub struct Rectangle {
     width: f64,
     height: f64,
 }
@@ -18,11 +18,11 @@ impl Rectangle {
         Self { width, height }
     }
 
-    pub(crate) const fn width(&self) -> f64 {
+    pub const fn width(&self) -> f64 {
         self.width
     }
 
-    pub(crate) const fn height(&self) -> f64 {
+    pub const fn height(&self) -> f64 {
         self.height
     }
 }

@@ -2,7 +2,7 @@ use std::f64::consts::PI;
 use std::ops::{Add, AddAssign, Mul, MulAssign, Sub, SubAssign};
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
-pub(crate) struct Angle {
+pub struct Angle {
     radians: f64,
 }
 
@@ -31,7 +31,7 @@ impl Angle {
         self.radians
     }
 
-    pub(crate) const fn to_deg(self) -> f64 {
+    pub const fn to_deg(self) -> f64 {
         Self::rad2deg(self.radians)
     }
 

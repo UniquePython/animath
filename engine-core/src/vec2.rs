@@ -3,7 +3,7 @@ use std::ops::{Add, AddAssign, Mul, MulAssign, Sub, SubAssign};
 use crate::angle::Angle;
 
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
-pub(crate) struct Vec2 {
+pub struct Vec2 {
     x: f64,
     y: f64,
 }
@@ -13,11 +13,11 @@ impl Vec2 {
         Self { x, y }
     }
 
-    pub(crate) const fn x(&self) -> f64 {
+    pub const fn x(&self) -> f64 {
         self.x
     }
 
-    pub(crate) const fn y(&self) -> f64 {
+    pub const fn y(&self) -> f64 {
         self.y
     }
 

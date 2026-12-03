@@ -1,5 +1,5 @@
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) struct Circle {
+pub struct Circle {
     radius: f64,
 }
 
@@ -13,7 +13,7 @@ impl Circle {
         Self { radius }
     }
 
-    pub(crate) const fn radius(&self) -> f64 {
+    pub const fn radius(&self) -> f64 {
         self.radius
     }
 }
