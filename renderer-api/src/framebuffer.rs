@@ -1,0 +1,58 @@
+use std::ops::{Index, IndexMut};
+
+use engine_core::Color;
+
+pub struct FrameBuffer {
+    width: usize,
+    height: usize,
+    buffer: Vec<Color>,
+}
+
+impl FrameBuffer {
+    pub fn new(width: usize, height: usize) -> Self {
+        assert!(
+            width > 0 && height > 0,
+            "FrameBuffer dimensions must be positive"
+        );
+
+        let count = width
+            .checked_mul(height)
+            .expect("FrameBuffer dimensions too big");
+
+        Self {
+            width,
+            height,
+            buffer: vec![Color::TRANSPARENT; count],
+        }
+    }
+
+    pub fn fill(&mut self, color: Color) {
+        self.buffer.fill(color);
+    }
+
+    pub fn clear(&mut self) {
+        self.fill(Color::TRANSPARENT);
+    }
+}
+
+impl Index<(usize, usize)> for FrameBuffer {
+    type Output = Color;
+
+    fn index(&self, (x, y): (usize, usize)) -> &Color {
+        assert!(
+            x < self.width && y < self.height,
+            "pixel index out of bounds"
+        );
+        &self.buffer[y * self.width + x]
+    }
+}
+
+impl IndexMut<(usize, usize)> for FrameBuffer {
+    fn index_mut(&mut self, (x, y): (usize, usize)) -> &mut Color {
+        assert!(
+            x < self.width && y < self.height,
+            "pixel index out of bounds"
+        );
+        &mut self.buffer[y * self.width + x]
+    }
+}
