@@ -48,6 +48,10 @@ impl Angle {
 
         Self::rad(self.radians + diff * factor)
     }
+
+    pub(crate) fn normalize(self) -> Self {
+        Self::rad(self.radians.rem_euclid(2.0 * PI))
+    }
 }
 
 impl Add for Angle {
