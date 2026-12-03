@@ -6,8 +6,14 @@ pub(crate) struct Rectangle {
 
 impl Rectangle {
     pub(crate) const fn new(width: f64, height: f64) -> Self {
-        assert!(width >= 0.0 && width.is_finite());
-        assert!(height >= 0.0 && height.is_finite());
+        assert!(
+            width >= 0.0 && width.is_finite(),
+            "Width must be a non-negative finite value"
+        );
+        assert!(
+            height >= 0.0 && height.is_finite(),
+            "Height must be a non-negative finite value"
+        );
 
         Self { width, height }
     }

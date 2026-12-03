@@ -20,7 +20,10 @@ impl Vec2 {
     }
 
     pub(crate) fn lerp(self, to: Self, factor: f64) -> Self {
-        assert!(0.0 <= factor && factor <= 1.0);
+        assert!(
+            0.0 <= factor && factor <= 1.0,
+            "Interpolation factor must be in the range [0,1]"
+        );
         self + (to - self) * factor
     }
 }

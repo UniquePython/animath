@@ -5,7 +5,10 @@ pub(crate) struct Circle {
 
 impl Circle {
     pub(crate) const fn new(radius: f64) -> Self {
-        assert!(radius >= 0.0 && radius.is_finite());
+        assert!(
+            radius >= 0.0 && radius.is_finite(),
+            "Radius must be a non-negative finite value"
+        );
 
         Self { radius }
     }
