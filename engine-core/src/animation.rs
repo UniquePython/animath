@@ -53,7 +53,11 @@ impl Animation {
 
                 child.transform_at(handoff, x)
             }
-            Self::Parallel(children) => todo!(),
+            Self::Parallel(children) => children
+                .iter()
+                .map(|child| child.transform_at(from, elapsed))
+                .last()
+                .expect("Parallel must have at least one child"),
         }
     }
 }
