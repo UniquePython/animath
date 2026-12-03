@@ -18,6 +18,11 @@ impl Vec2 {
     pub(crate) const fn y(&self) -> f64 {
         self.y
     }
+
+    pub(crate) fn lerp(self, to: Self, factor: f64) -> Self {
+        assert!(0.0 <= factor && factor <= 1.0);
+        self + (to - self) * factor
+    }
 }
 
 impl Add for Vec2 {
