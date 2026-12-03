@@ -1,4 +1,5 @@
 use std::f64::consts::PI;
+use std::ops::{Add, AddAssign, Mul, MulAssign, Sub, SubAssign};
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
 pub(crate) struct Angle {
@@ -32,5 +33,61 @@ impl Angle {
 
     pub(crate) const fn to_deg(self) -> f64 {
         Self::rad2deg(self.radians)
+    }
+
+    pub(crate) fn lerp(self, to: Self, factor: f64) -> Self {
+        assert!(0.0 <= factor && factor <= 1.0);
+
+        let mut diff = to.radians - self.radians;
+
+        if diff > PI {
+            diff -= 2.0 * PI;
+        } else if diff < -PI {
+            diff += 2.0 * PI;
+        }
+
+        Self::rad(self.radians + diff * factor)
+    }
+}
+
+impl Add for Angle {
+    type Output = Self;
+
+    fn add(self, rhs: Self) -> Self::Output {
+        Self::rad(self.radians + rhs.radians)
+    }
+}
+
+impl AddAssign for Angle {
+    fn add_assign(&mut self, rhs: Self) {
+        self.radians += rhs.radians;
+    }
+}
+
+impl Sub for Angle {
+    type Output = Self;
+
+    fn sub(self, rhs: Self) -> Self::Output {
+        Self::rad(self.radians - rhs.radians)
+    }
+}
+
+impl SubAssign for Angle {
+    fn sub_assign(&mut self, rhs: Self) {
+        self.radians -= rhs.radians;
+    }
+}
+
+impl Mul<f64> for Angle {
+    type Output = Self;
+
+    fn mul(self, rhs: f64) -> Self::Output {
+        Self::rad(self.radians * rhs)
+    }
+}
+
+impl MulAssign<f64> for Angle {
+    fn mul_assign(&mut self, rhs: f64) {
+        self.radians *= rhs;
     }
 }
