@@ -3,14 +3,14 @@ use crate::style::Style;
 use crate::transform::Transform;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) struct Object {
+pub struct Object {
     shape: Shape,
     transform: Transform,
     style: Style,
 }
 
 impl Object {
-    pub(crate) const fn new(shape: Shape, transform: Transform, style: Style) -> Self {
+    pub const fn new(shape: Shape, transform: Transform, style: Style) -> Self {
         Self {
             shape,
             transform,

@@ -7,11 +7,11 @@ pub struct Color {
 }
 
 impl Color {
-    pub(crate) const fn new(r: u8, g: u8, b: u8, a: u8) -> Self {
+    pub const fn new(r: u8, g: u8, b: u8, a: u8) -> Self {
         Self { r, g, b, a }
     }
 
-    pub(crate) const fn opaque(r: u8, g: u8, b: u8) -> Self {
+    pub const fn opaque(r: u8, g: u8, b: u8) -> Self {
         Self::new(r, g, b, 255)
     }
 
@@ -33,12 +33,12 @@ impl Color {
 }
 
 impl Color {
-    pub(crate) const TRANSPARENT: Self = Self::new(0, 0, 0, 0);
-    pub(crate) const BLACK: Self = Self::opaque(0, 0, 0);
-    pub(crate) const WHITE: Self = Self::opaque(255, 255, 255);
-    pub(crate) const RED: Self = Self::opaque(255, 0, 0);
-    pub(crate) const GREEN: Self = Self::opaque(0, 255, 0);
-    pub(crate) const BLUE: Self = Self::opaque(0, 0, 255);
+    pub const TRANSPARENT: Self = Self::new(0, 0, 0, 0);
+    pub const BLACK: Self = Self::opaque(0, 0, 0);
+    pub const WHITE: Self = Self::opaque(255, 255, 255);
+    pub const RED: Self = Self::opaque(255, 0, 0);
+    pub const GREEN: Self = Self::opaque(0, 255, 0);
+    pub const BLUE: Self = Self::opaque(0, 0, 255);
 }
 
 impl Default for Color {

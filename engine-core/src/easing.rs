@@ -1,5 +1,5 @@
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) enum Easing {
+pub enum Easing {
     Linear,
 }
 

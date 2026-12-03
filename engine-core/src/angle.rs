@@ -17,17 +17,17 @@ impl Angle {
 }
 
 impl Angle {
-    pub(crate) const fn rad(value: f64) -> Self {
+    pub const fn rad(value: f64) -> Self {
         Self { radians: value }
     }
 
-    pub(crate) const fn deg(value: f64) -> Self {
+    pub const fn deg(value: f64) -> Self {
         Self {
             radians: Self::deg2rad(value),
         }
     }
 
-    pub(crate) const fn to_rad(self) -> f64 {
+    pub const fn to_rad(self) -> f64 {
         self.radians
     }
 

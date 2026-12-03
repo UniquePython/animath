@@ -2,14 +2,14 @@ use crate::easing::Easing;
 use crate::transform::Transform;
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) struct TransformAnim {
+pub struct TransformAnim {
     to: Transform,
     duration: f64,
     easing: Easing,
 }
 
 impl TransformAnim {
-    pub(crate) const fn new(to: Transform, duration: f64, easing: Easing) -> Self {
+    pub const fn new(to: Transform, duration: f64, easing: Easing) -> Self {
         assert!(
             duration.is_finite() && duration > 0.0,
             "Duration must be a positive finite value"

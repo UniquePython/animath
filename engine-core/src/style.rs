@@ -6,7 +6,7 @@ pub struct Style {
 }
 
 impl Style {
-    pub(crate) const fn new(fill: Color) -> Self {
+    pub const fn new(fill: Color) -> Self {
         Self { fill }
     }
 

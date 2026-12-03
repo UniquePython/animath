@@ -2,7 +2,7 @@ use crate::transform::Transform;
 use crate::transformanim::TransformAnim;
 
 #[derive(Debug, Clone, PartialEq)]
-pub(crate) enum Animation {
+pub enum Animation {
     Single(TransformAnim),
     Sequence(Vec<Animation>),
     Parallel(Vec<Animation>),
