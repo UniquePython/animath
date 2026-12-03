@@ -1,3 +1,6 @@
+use std::process::Child;
+
+use crate::transform::Transform;
 use crate::transformanim::TransformAnim;
 
 #[derive(Debug, Clone, PartialEq)]
@@ -10,11 +13,47 @@ pub(crate) enum Animation {
 impl Animation {
     pub(crate) fn duration(&self) -> f64 {
         match self {
-            Animation::Single(tanim) => tanim.duration(),
-            Animation::Sequence(children) => children.iter().map(Animation::duration).sum(),
-            Animation::Parallel(children) => {
-                children.iter().map(Animation::duration).fold(0.0, f64::max)
+            Self::Single(tanim) => tanim.duration(),
+            Self::Sequence(children) => children.iter().map(Self::duration).sum(),
+            Self::Parallel(children) => children.iter().map(Self::duration).fold(0.0, f64::max),
+        }
+    }
+
+    pub(crate) fn transform_at(&self, from: Transform, elapsed: f64) -> Transform {
+        assert!(
+            elapsed >= 0.0 && elapsed.is_finite(),
+            "Elapsed must be a non-negative finite value"
+        );
+
+        match self {
+            Self::Single(tanim) => tanim.transform_at(from, elapsed),
+            Self::Sequence(children) => {
+                let mut x = elapsed;
+                let mut handoff = from;
+
+                let (last_child, earlier_children) = children
+                    .split_last()
+                    .expect("Sequence must have at least one child");
+
+                let child = 'outer: loop {
+                    for child in earlier_children {
+                        let duration = child.duration();
+
+                        if x < duration {
+                            break 'outer child;
+                        }
+
+                        handoff = child.transform_at(handoff, duration);
+                        x -= duration;
+                    }
+
+                    x = last_child.duration();
+                    break last_child;
+                };
+
+                child.transform_at(handoff, x)
             }
+            Self::Parallel(children) => todo!(),
         }
     }
 }
