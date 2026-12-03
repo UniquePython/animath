@@ -1,4 +1,5 @@
 mod angle;
+mod animation;
 mod easing;
 mod object;
 mod scene;
