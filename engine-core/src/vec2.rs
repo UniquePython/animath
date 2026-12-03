@@ -1,5 +1,7 @@
 use std::ops::{Add, AddAssign, Mul, MulAssign, Sub, SubAssign};
 
+use crate::angle::Angle;
+
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub(crate) struct Vec2 {
     x: f64,
@@ -25,6 +27,11 @@ impl Vec2 {
             "Interpolation factor must be in the range [0,1]"
         );
         self + (to - self) * factor
+    }
+
+    pub(crate) fn rotate(self, angle: Angle) -> Self {
+        let (sin, cos) = angle.to_rad().sin_cos();
+        Self::new(self.x * cos - self.y * sin, self.x * sin + self.y * cos)
     }
 }
 
