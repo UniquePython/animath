@@ -9,7 +9,7 @@ pub struct Transform {
 }
 
 impl Transform {
-    pub(crate) const fn new(position: Vec2, rotation: Angle, scale: Vec2) -> Self {
+    pub const fn new(position: Vec2, rotation: Angle, scale: Vec2) -> Self {
         Self {
             position,
             rotation,

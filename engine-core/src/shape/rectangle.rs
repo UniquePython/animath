@@ -5,7 +5,7 @@ pub struct Rectangle {
 }
 
 impl Rectangle {
-    pub(crate) const fn new(width: f64, height: f64) -> Self {
+    pub const fn new(width: f64, height: f64) -> Self {
         assert!(
             width >= 0.0 && width.is_finite(),
             "Width must be a non-negative finite value"
