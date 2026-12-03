@@ -28,6 +28,17 @@ impl Transform {
     pub(crate) const fn scale(&self) -> Vec2 {
         self.scale
     }
+
+    pub(crate) fn compose(self, child: Transform) -> Transform {
+        let combined_rotation = self.rotation + child.rotation;
+        let combined_scale = self.scale * child.scale;
+
+        let scaled_position = self.scale * child.position;
+        let rotated_position = scaled_position.rotate(self.rotation);
+        let combined_position = self.position + rotated_position;
+
+        Transform::new(combined_position, combined_rotation, combined_scale)
+    }
 }
 
 impl Default for Transform {
