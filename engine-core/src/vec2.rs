@@ -79,3 +79,18 @@ impl MulAssign<f64> for Vec2 {
         self.y *= rhs;
     }
 }
+
+impl Mul<Vec2> for Vec2 {
+    type Output = Self;
+
+    fn mul(self, rhs: Vec2) -> Self::Output {
+        Self::new(self.x * rhs.x, self.y * rhs.y)
+    }
+}
+
+impl MulAssign<Vec2> for Vec2 {
+    fn mul_assign(&mut self, rhs: Vec2) {
+        self.x *= rhs.x;
+        self.y *= rhs.y;
+    }
+}
