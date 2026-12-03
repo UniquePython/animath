@@ -1,7 +1,7 @@
 use crate::angle::Angle;
 use crate::vec2::Vec2;
 
-#[derive(Debug, Clone, Copy, PartialEq, Default)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct Transform {
     position: Vec2,
     rotation: Angle,
@@ -27,5 +27,11 @@ impl Transform {
 
     pub(crate) const fn scale(&self) -> Vec2 {
         self.scale
+    }
+}
+
+impl Default for Transform {
+    fn default() -> Self {
+        Self::new(Vec2::default(), Angle::default(), Vec2::new(1.0, 1.0))
     }
 }
