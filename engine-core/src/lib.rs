@@ -5,11 +5,12 @@ mod easing;
 mod object;
 mod resolvedobject;
 mod scene;
-mod shape;
 mod style;
 mod transform;
 mod transformanim;
 mod vec2;
+
+pub mod shape;
 
 pub use angle::Angle;
 pub use animation::Animation;
@@ -18,7 +19,6 @@ pub use easing::Easing;
 pub use object::Object;
 pub use resolvedobject::ResolvedObject;
 pub use scene::Scene;
-pub use shape::Shape;
 pub use style::Style;
 pub use transform::Transform;
 pub use transformanim::TransformAnim;
