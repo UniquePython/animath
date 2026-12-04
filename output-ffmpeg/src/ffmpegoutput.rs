@@ -87,3 +87,10 @@ impl Output for FfmpegOutput {
         }
     }
 }
+
+impl Drop for FfmpegOutput {
+    fn drop(&mut self) {
+        drop(self.stdin.take());
+        let _ = self.child.wait();
+    }
+}
