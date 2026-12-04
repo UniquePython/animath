@@ -13,6 +13,10 @@ impl Vec2 {
         Self { x, y }
     }
 
+    pub const fn splat(value: f64) -> Self {
+        Self::new(value, value)
+    }
+
     pub const fn x(&self) -> f64 {
         self.x
     }
