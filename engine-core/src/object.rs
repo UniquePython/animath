@@ -10,9 +10,9 @@ pub struct Object {
 }
 
 impl Object {
-    pub const fn new(shape: Shape, transform: Transform, style: Style) -> Self {
+    pub fn new(shape: impl Into<Shape>, transform: Transform, style: Style) -> Self {
         Self {
-            shape,
+            shape: shape.into(),
             transform,
             style,
         }

@@ -1,7 +1,7 @@
 use std::fs;
 use std::path::Path;
 
-use engine_core::shape::{Circle, Shape};
+use engine_core::shape::Circle;
 use engine_core::{
     Angle, Animation, Camera, Color, Composition, Easing, Object, Scene, Style, Transform,
     TransformAnim, TransformTarget, Vec2,
@@ -20,7 +20,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // A circle, starting at world-space origin, sliding to (3, 0) over DURATION seconds.
     let scene = Scene::Animated(
         Box::new(Scene::Object(Object::new(
-            Shape::Circle(Circle::new(1.0)),
+            Circle::new(1.0),
             Transform::default(),
             Style::new(Color::RED),
         ))),

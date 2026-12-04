@@ -10,9 +10,9 @@ pub struct ResolvedObject {
 }
 
 impl ResolvedObject {
-    pub(crate) const fn new(shape: Shape, transform: Transform, style: Style) -> Self {
+    pub(crate) fn new(shape: impl Into<Shape>, transform: Transform, style: Style) -> Self {
         Self {
-            shape,
+            shape: shape.into(),
             transform,
             style,
         }
