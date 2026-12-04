@@ -16,6 +16,9 @@ dependencies = [
 [[package]]
 name = "output-ffmpeg"
 version = "0.1.0"
+dependencies = [
+ "renderer-api",
+]
 
 [[package]]
 name = "renderer-api"
