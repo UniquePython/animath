@@ -9,3 +9,15 @@ pub enum Shape {
     Circle(Circle),
     Rectangle(Rectangle),
 }
+
+impl From<Circle> for Shape {
+    fn from(circle: Circle) -> Self {
+        Self::Circle(circle)
+    }
+}
+
+impl From<Rectangle> for Shape {
+    fn from(rectangle: Rectangle) -> Self {
+        Self::Rectangle(rectangle)
+    }
+}
