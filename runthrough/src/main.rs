@@ -3,8 +3,8 @@ use std::path::Path;
 
 use engine_core::shape::Circle;
 use engine_core::{
-    Angle, Animation, Camera, Color, Composition, Easing, Object, Scene, Style, Transform,
-    TransformAnim, TransformTarget, Vec2,
+    Angle, Camera, Color, Composition, Easing, Object, Scene, Style, Transform, TransformAnim,
+    TransformTarget, Vec2,
 };
 use output_api::Output;
 use output_ffmpeg::FfmpegOutput;
