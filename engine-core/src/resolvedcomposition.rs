@@ -1,6 +1,7 @@
 use crate::camera::Camera;
 use crate::resolvedobject::ResolvedObject;
 
+#[derive(Debug, Clone)]
 pub struct ResolvedComposition {
     objects: Vec<ResolvedObject>,
     camera: Camera,

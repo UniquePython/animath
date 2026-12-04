@@ -1,5 +1,5 @@
 use crate::rasterize::rasterize;
-use engine_core::ResolvedObject;
+use engine_core::ResolvedComposition;
 use renderer_api::{FrameBuffer, Renderer};
 
 pub struct RendererCpu {
@@ -21,10 +21,10 @@ impl RendererCpu {
 impl Renderer for RendererCpu {
     type Output = ();
 
-    fn render(&mut self, objects: &[ResolvedObject]) -> Self::Output {
+    fn render(&mut self, composition: &ResolvedComposition) -> Self::Output {
         self.frame.clear();
-        for object in objects {
-            rasterize(&mut self.frame, object);
+        for object in composition.objects() {
+            rasterize(&mut self.frame, object, composition.camera());
         }
     }
 }
