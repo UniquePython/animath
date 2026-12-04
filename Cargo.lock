@@ -12,3 +12,7 @@ version = "0.1.0"
 dependencies = [
  "engine-core",
 ]
+
+[[package]]
+name = "renderer-cpu"
+version = "0.1.0"
