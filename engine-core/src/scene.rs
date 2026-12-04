@@ -11,6 +11,10 @@ pub enum Scene {
 }
 
 impl Scene {
+    pub fn animated(scene: impl Into<Scene>, animation: Animation) -> Self {
+        Self::Animated(Box::new(scene.into()), animation)
+    }
+
     pub fn evaluate(&self, origin: Transform, elapsed: f64) -> Vec<ResolvedObject> {
         match self {
             Self::Object(object) => vec![ResolvedObject::new(
@@ -27,5 +31,17 @@ impl Scene {
                 elapsed,
             ),
         }
+    }
+}
+
+impl From<Object> for Scene {
+    fn from(object: Object) -> Self {
+        Scene::Object(object)
+    }
+}
+
+impl<T: IntoIterator<Item = Scene>> From<T> for Scene {
+    fn from(group: T) -> Self {
+        Scene::Group(group.into_iter().collect())
     }
 }
