@@ -1,5 +1,9 @@
+use std::io::Write;
 use std::path::Path;
 use std::process::{Child, ChildStdin, Command, Stdio};
+
+use output_api::Output;
+use renderer_api::FrameBuffer;
 
 use crate::FfmpegError;
 
@@ -49,5 +53,25 @@ impl FfmpegOutput {
             width,
             height,
         })
+    }
+}
+
+impl Output for FfmpegOutput {
+    type Error = FfmpegError;
+    type WriteSuccess = ();
+
+    fn write(&mut self, frame: &FrameBuffer) -> Result<Self::WriteSuccess, Self::Error> {
+        assert!(
+            frame.width() == self.width && frame.height() == self.height,
+            "Frame dimensions must match the dimensions ffmpeg was configured with"
+        );
+
+        let stdin = self
+            .stdin
+            .as_mut()
+            .expect("stdin is present until finish is called");
+        stdin.write_all(&frame.to_rgba_bytes())?;
+
+        Ok(())
     }
 }
