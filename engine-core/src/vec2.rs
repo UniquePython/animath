@@ -239,17 +239,17 @@ macro_rules! impl_op_array_reverse_for_vec2 {
 }
 
 impl_op_scalar_for_vec2! {
-    Add, add, f32;      Add, add, f64;      Add, add, i8;      Add, add, i16;      Add, add, i32;      Add, add, u8;      Add, add, u16;      Add, add, u32;
-    Sub, sub, f32;      Sub, sub, f64;      Sub, sub, i8;      Sub, sub, i16;      Sub, sub, i32;      Sub, sub, u8;      Sub, sub, u16;      Sub, sub, u32;
-    Mul, mul, f32;      Mul, mul, f64;      Mul, mul, i8;      Mul, mul, i16;      Mul, mul, i32;      Mul, mul, u8;      Mul, mul, u16;      Mul, mul, u32;
-    Div, div, f32;      Div, div, f64;      Div, div, i8;      Div, div, i16;      Div, div, i32;      Div, div, u8;      Div, div, u16;      Div, div, u32;
+    Add, add, f32;      Add, add, i8;      Add, add, i16;      Add, add, i32;      Add, add, u8;      Add, add, u16;      Add, add, u32;
+    Sub, sub, f32;      Sub, sub, i8;      Sub, sub, i16;      Sub, sub, i32;      Sub, sub, u8;      Sub, sub, u16;      Sub, sub, u32;
+    Mul, mul, f32;      Mul, mul, i8;      Mul, mul, i16;      Mul, mul, i32;      Mul, mul, u8;      Mul, mul, u16;      Mul, mul, u32;
+    Div, div, f32;      Div, div, i8;      Div, div, i16;      Div, div, i32;      Div, div, u8;      Div, div, u16;      Div, div, u32;
 }
 
 impl_op_assign_scalar_for_vec2! {
-    AddAssign, add_assign, f32; AddAssign, add_assign, f64; AddAssign, add_assign, i8; AddAssign, add_assign, i16; AddAssign, add_assign, i32; AddAssign, add_assign, u8; AddAssign, add_assign, u16; AddAssign, add_assign, u32;
-    SubAssign, sub_assign, f32; SubAssign, sub_assign, f64; SubAssign, sub_assign, i8; SubAssign, sub_assign, i16; SubAssign, sub_assign, i32; SubAssign, sub_assign, u8; SubAssign, sub_assign, u16; SubAssign, sub_assign, u32;
-    MulAssign, mul_assign, f32; MulAssign, mul_assign, f64; MulAssign, mul_assign, i8; MulAssign, mul_assign, i16; MulAssign, mul_assign, i32; MulAssign, mul_assign, u8; MulAssign, mul_assign, u16; MulAssign, mul_assign, u32;
-    DivAssign, div_assign, f32; DivAssign, div_assign, f64; DivAssign, div_assign, i8; DivAssign, div_assign, i16; DivAssign, div_assign, i32; DivAssign, div_assign, u8; DivAssign, div_assign, u16; DivAssign, div_assign, u32;
+    AddAssign, add_assign, f32; AddAssign, add_assign, i8; AddAssign, add_assign, i16; AddAssign, add_assign, i32; AddAssign, add_assign, u8; AddAssign, add_assign, u16; AddAssign, add_assign, u32;
+    SubAssign, sub_assign, f32; SubAssign, sub_assign, i8; SubAssign, sub_assign, i16; SubAssign, sub_assign, i32; SubAssign, sub_assign, u8; SubAssign, sub_assign, u16; SubAssign, sub_assign, u32;
+    MulAssign, mul_assign, f32; MulAssign, mul_assign, i8; MulAssign, mul_assign, i16; MulAssign, mul_assign, i32; MulAssign, mul_assign, u8; MulAssign, mul_assign, u16; MulAssign, mul_assign, u32;
+    DivAssign, div_assign, f32; DivAssign, div_assign, i8; DivAssign, div_assign, i16; DivAssign, div_assign, i32; DivAssign, div_assign, u8; DivAssign, div_assign, u16; DivAssign, div_assign, u32;
 }
 
 impl_op_tuple_for_vec2! {
@@ -358,5 +358,65 @@ impl DivAssign<Vec2> for Vec2 {
     fn div_assign(&mut self, rhs: Vec2) {
         self.x /= rhs.x;
         self.y /= rhs.y;
+    }
+}
+
+impl Add<f64> for Vec2 {
+    type Output = Self;
+
+    fn add(self, rhs: f64) -> Self::Output {
+        Self::new(self.x + rhs, self.y + rhs)
+    }
+}
+
+impl AddAssign<f64> for Vec2 {
+    fn add_assign(&mut self, rhs: f64) {
+        self.x += rhs;
+        self.y += rhs;
+    }
+}
+
+impl Sub<f64> for Vec2 {
+    type Output = Self;
+
+    fn sub(self, rhs: f64) -> Self::Output {
+        Self::new(self.x - rhs, self.y - rhs)
+    }
+}
+
+impl SubAssign<f64> for Vec2 {
+    fn sub_assign(&mut self, rhs: f64) {
+        self.x -= rhs;
+        self.y -= rhs;
+    }
+}
+
+impl Mul<f64> for Vec2 {
+    type Output = Self;
+
+    fn mul(self, rhs: f64) -> Self::Output {
+        Self::new(self.x * rhs, self.y * rhs)
+    }
+}
+
+impl MulAssign<f64> for Vec2 {
+    fn mul_assign(&mut self, rhs: f64) {
+        self.x *= rhs;
+        self.y *= rhs;
+    }
+}
+
+impl Div<f64> for Vec2 {
+    type Output = Self;
+
+    fn div(self, rhs: f64) -> Self::Output {
+        Self::new(self.x / rhs, self.y / rhs)
+    }
+}
+
+impl DivAssign<f64> for Vec2 {
+    fn div_assign(&mut self, rhs: f64) {
+        self.x /= rhs;
+        self.y /= rhs;
     }
 }
