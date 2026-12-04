@@ -10,11 +10,19 @@ pub(super) fn rasterize(
 ) {
     let center = world_to_pixel(transform.position(), camera, frame.width(), frame.height());
     let radii = world_length_to_pixel(Vec2::splat(circle.radius()) * transform.scale(), camera);
+    let inv_radii = radii.reciprocal();
+
+    let total_rotation = camera.tilt() - transform.rotation();
+    let (sin, cos) = total_rotation.to_rad().sin_cos();
+
+    let half_extent = Vec2::new(
+        (radii.x() * cos).hypot(radii.y() * sin),
+        (radii.x() * sin).hypot(radii.y() * cos),
+    );
 
     let bounds = Vec2::new(frame.width() as f64, frame.height() as f64);
-
-    let min = (center - radii).floor().max(Vec2::ZERO);
-    let max = (center + radii).ceil().min(bounds);
+    let min = (center - half_extent).floor().max(Vec2::ZERO);
+    let max = (center + half_extent).ceil().min(bounds);
 
     let minx = min.x() as usize;
     let maxx = max.x() as usize;
@@ -24,8 +32,8 @@ pub(super) fn rasterize(
     for y in miny..maxy {
         for x in minx..maxx {
             let delta = Vec2::new(x as f64, y as f64) - center + 0.5;
-            let normalized = (delta / radii).length2();
-            if normalized <= 1.0 {
+            let local_delta = delta.rotate_by(sin, cos) * inv_radii;
+            if local_delta.length2() <= 1.0 {
                 frame[(x, y)] = style.fill();
             }
         }
