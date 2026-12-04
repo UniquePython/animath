@@ -31,7 +31,7 @@ pub(super) fn rasterize(
 
     for y in miny..maxy {
         for x in minx..maxx {
-            let delta = Vec2::new(x as f64, y as f64) - center + 0.5;
+            let delta = Vec2::new(x as f64, y as f64) - center + 0.5_f64;
             let local_delta = delta.rotate_by(sin, cos) * inv_radii;
             if local_delta.length2() <= 1.0 {
                 frame[(x, y)] = style.fill();
