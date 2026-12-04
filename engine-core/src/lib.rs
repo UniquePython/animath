@@ -1,4 +1,5 @@
 mod angle;
+mod animatedcamera;
 mod animation;
 mod camera;
 mod color;
@@ -15,6 +16,7 @@ mod vec2;
 pub mod shape;
 
 pub use angle::Angle;
+pub use animatedcamera::AnimatedCamera;
 pub use animation::Animation;
 pub use camera::Camera;
 pub use color::Color;

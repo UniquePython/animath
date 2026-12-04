@@ -1,0 +1,28 @@
+use crate::animation::Animation;
+use crate::camera::Camera;
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct AnimatedCamera {
+    camera: Camera,
+    animation: Option<Animation>,
+}
+
+impl AnimatedCamera {
+    pub const fn new(camera: Camera, animation: Option<Animation>) -> Self {
+        Self { camera, animation }
+    }
+
+    pub(crate) fn camera_at(&self, elapsed: f64) -> Camera {
+        match &self.animation {
+            Some(animation) => {
+                let transform = animation.transform_at(self.camera.transform(), elapsed);
+                Camera::new(
+                    transform.position(),
+                    transform.scale(),
+                    transform.rotation(),
+                )
+            }
+            None => self.camera,
+        }
+    }
+}
