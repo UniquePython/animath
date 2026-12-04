@@ -26,3 +26,9 @@ impl AnimatedCamera {
         }
     }
 }
+
+impl From<Camera> for AnimatedCamera {
+    fn from(camera: Camera) -> Self {
+        Self::new(camera, None)
+    }
+}

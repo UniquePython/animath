@@ -9,8 +9,11 @@ pub struct Composition {
 }
 
 impl Composition {
-    pub const fn new(scene: Scene, camera: AnimatedCamera) -> Self {
-        Self { scene, camera }
+    pub fn new(scene: Scene, camera: impl Into<AnimatedCamera>) -> Self {
+        Self {
+            scene,
+            camera: camera.into(),
+        }
     }
 
     pub fn evaluate(&self, elapsed: f64) -> ResolvedComposition {
