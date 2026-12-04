@@ -1,3 +1,4 @@
+use crate::rasterize::rasterize;
 use engine_core::ResolvedObject;
 use renderer_api::{FrameBuffer, Renderer};
 
@@ -22,6 +23,8 @@ impl Renderer for RendererCpu {
 
     fn render(&mut self, objects: &[ResolvedObject]) -> Self::Output {
         self.frame.clear();
-        todo!("rasterize each object into self.frame")
+        for object in objects {
+            rasterize(&mut self.frame, object);
+        }
     }
 }

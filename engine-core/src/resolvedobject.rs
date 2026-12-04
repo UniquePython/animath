@@ -2,6 +2,7 @@ use crate::shape::Shape;
 use crate::style::Style;
 use crate::transform::Transform;
 
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ResolvedObject {
     shape: Shape,
     transform: Transform,
