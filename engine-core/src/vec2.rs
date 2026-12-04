@@ -33,9 +33,13 @@ impl Vec2 {
         self + (to - self) * factor
     }
 
+    pub fn rotate_by(self, sin: f64, cos: f64) -> Self {
+        Self::new(self.x * cos - self.y * sin, self.x * sin + self.y * cos)
+    }
+
     pub fn rotate(self, angle: Angle) -> Self {
         let (sin, cos) = angle.to_rad().sin_cos();
-        Self::new(self.x * cos - self.y * sin, self.x * sin + self.y * cos)
+        self.rotate_by(sin, cos)
     }
 
     pub fn floor(self) -> Self {
