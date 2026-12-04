@@ -1,4 +1,4 @@
-use std::ops::{Add, AddAssign, Mul, MulAssign, Sub, SubAssign};
+use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Sub, SubAssign};
 
 use crate::angle::Angle;
 
@@ -33,7 +33,7 @@ impl Vec2 {
         self + (to - self) * factor
     }
 
-    pub(crate) fn rotate(self, angle: Angle) -> Self {
+    pub fn rotate(self, angle: Angle) -> Self {
         let (sin, cos) = angle.to_rad().sin_cos();
         Self::new(self.x * cos - self.y * sin, self.x * sin + self.y * cos)
     }
@@ -96,5 +96,20 @@ impl MulAssign<Vec2> for Vec2 {
     fn mul_assign(&mut self, rhs: Vec2) {
         self.x *= rhs.x;
         self.y *= rhs.y;
+    }
+}
+
+impl Div<f64> for Vec2 {
+    type Output = Self;
+
+    fn div(self, rhs: f64) -> Self::Output {
+        Self::new(self.x / rhs, self.y / rhs)
+    }
+}
+
+impl DivAssign<f64> for Vec2 {
+    fn div_assign(&mut self, rhs: f64) {
+        self.x /= rhs;
+        self.y /= rhs;
     }
 }
