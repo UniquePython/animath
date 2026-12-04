@@ -7,6 +7,13 @@ name = "engine-core"
 version = "0.1.0"
 
 [[package]]
+name = "output-api"
+version = "0.1.0"
+dependencies = [
+ "renderer-api",
+]
+
+[[package]]
 name = "renderer-api"
 version = "0.1.0"
 dependencies = [
