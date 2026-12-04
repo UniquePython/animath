@@ -59,6 +59,7 @@ impl FfmpegOutput {
 impl Output for FfmpegOutput {
     type Error = FfmpegError;
     type WriteSuccess = ();
+    type FinishSuccess = ();
 
     fn write(&mut self, frame: &FrameBuffer) -> Result<Self::WriteSuccess, Self::Error> {
         assert!(
@@ -73,5 +74,16 @@ impl Output for FfmpegOutput {
         stdin.write_all(&frame.to_rgba_bytes())?;
 
         Ok(())
+    }
+
+    fn finish(self) -> Result<Self::FinishSuccess, Self::Error> {
+        drop(self.stdin.take());
+
+        let status = self.child.wait()?;
+        if status.success() {
+            Ok(())
+        } else {
+            Err(FfmpegError::ExitStatus(status))
+        }
     }
 }
