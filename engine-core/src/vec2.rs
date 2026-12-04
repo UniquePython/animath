@@ -81,6 +81,49 @@ impl Vec2 {
     pub const DOWN: Self = Self::new(0.0, -1.0);
 }
 
+// (T, T) -> Vec2
+macro_rules! impl_from_tuple_for_vec2 {
+    ($($t:ty),* $(,)?) => {
+        $(
+            impl From<($t, $t)> for Vec2 {
+                fn from((x, y): ($t, $t)) -> Self {
+                    Self::new(x as f64, y as f64)
+                }
+            }
+        )*
+    };
+}
+
+// [T; 2] -> Vec2
+macro_rules! impl_from_array_for_vec2 {
+    ($($t:ty),* $(,)?) => {
+        $(
+            impl From<[$t; 2]> for Vec2 {
+                fn from([x, y]: [$t; 2]) -> Self {
+                    Self::new(x as f64, y as f64)
+                }
+            }
+        )*
+    };
+}
+
+// T -> Vec2 (broadcast to both components, i.e. `splat`)
+macro_rules! impl_from_scalar_for_vec2 {
+    ($($t:ty),* $(,)?) => {
+        $(
+            impl From<$t> for Vec2 {
+                fn from(value: $t) -> Self {
+                    Self::splat(value as f64)
+                }
+            }
+        )*
+    };
+}
+
+impl_from_tuple_for_vec2!(f32, f64, i8, i16, i32, u8, u16, u32);
+impl_from_array_for_vec2!(f32, f64, i8, i16, i32, u8, u16, u32);
+impl_from_scalar_for_vec2!(f32, f64, i8, i16, i32, u8, u16, u32);
+
 impl Add<Vec2> for Vec2 {
     type Output = Self;
 
