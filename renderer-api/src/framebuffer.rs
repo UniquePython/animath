@@ -2,7 +2,7 @@ use std::ops::{Index, IndexMut};
 
 use engine_core::Color;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FrameBuffer {
     width: usize,
     height: usize,

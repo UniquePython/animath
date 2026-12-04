@@ -7,6 +7,7 @@ use renderer_api::FrameBuffer;
 
 use crate::FfmpegError;
 
+#[derive(Debug)]
 pub struct FfmpegOutput {
     child: Child,
     stdin: Option<ChildStdin>,

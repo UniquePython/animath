@@ -2,6 +2,7 @@ use crate::rasterize::rasterize;
 use engine_core::ResolvedComposition;
 use renderer_api::{FrameBuffer, Renderer};
 
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RendererCpu {
     frame: FrameBuffer,
 }

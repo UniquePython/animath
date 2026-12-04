@@ -3,6 +3,7 @@ use crate::resolvedcomposition::ResolvedComposition;
 use crate::scene::Scene;
 use crate::transform::Transform;
 
+#[derive(Debug, Clone, PartialEq)]
 pub struct Composition {
     scene: Scene,
     camera: AnimatedCamera,
