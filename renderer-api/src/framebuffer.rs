@@ -27,8 +27,8 @@ impl FrameBuffer {
         }
     }
 
-    pub fn fill(&mut self, color: Color) {
-        self.buffer.fill(color);
+    pub fn fill(&mut self, color: impl Into<Color>) {
+        self.buffer.fill(color.into());
     }
 
     pub fn clear(&mut self) {

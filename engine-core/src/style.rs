@@ -6,8 +6,8 @@ pub struct Style {
 }
 
 impl Style {
-    pub const fn new(fill: Color) -> Self {
-        Self { fill }
+    pub fn new(fill: impl Into<Color>) -> Self {
+        Self { fill: fill.into() }
     }
 
     pub const fn fill(self) -> Color {
