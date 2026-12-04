@@ -43,6 +43,6 @@ impl Transform {
 
 impl Default for Transform {
     fn default() -> Self {
-        Self::new(Vec2::default(), Angle::default(), Vec2::new(1.0, 1.0))
+        Self::new(Vec2::ZERO, Angle::default(), Vec2::ONE)
     }
 }
