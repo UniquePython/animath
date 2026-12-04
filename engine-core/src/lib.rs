@@ -1,5 +1,6 @@
 mod angle;
 mod animation;
+mod camera;
 mod color;
 mod easing;
 mod object;
@@ -15,6 +16,7 @@ pub mod shape;
 
 pub use angle::Angle;
 pub use animation::Animation;
+pub use camera::Camera;
 pub use color::Color;
 pub use easing::Easing;
 pub use object::Object;
