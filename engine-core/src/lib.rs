@@ -8,6 +8,7 @@ mod scene;
 mod style;
 mod transform;
 mod transformanim;
+mod transformtarget;
 mod vec2;
 
 pub mod shape;
@@ -22,4 +23,5 @@ pub use scene::Scene;
 pub use style::Style;
 pub use transform::Transform;
 pub use transformanim::TransformAnim;
+pub use transformtarget::TransformTarget;
 pub use vec2::Vec2;
