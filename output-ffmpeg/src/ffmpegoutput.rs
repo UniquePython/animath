@@ -6,6 +6,8 @@ use crate::FfmpegError;
 pub struct FfmpegOutput {
     child: Child,
     stdin: Option<ChildStdin>,
+    width: usize,
+    height: usize,
 }
 
 impl FfmpegOutput {
@@ -44,6 +46,8 @@ impl FfmpegOutput {
         Ok(Self {
             child,
             stdin: Some(stdin),
+            width,
+            height,
         })
     }
 }
