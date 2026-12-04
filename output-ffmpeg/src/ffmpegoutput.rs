@@ -76,7 +76,7 @@ impl Output for FfmpegOutput {
         Ok(())
     }
 
-    fn finish(self) -> Result<Self::FinishSuccess, Self::Error> {
+    fn finish(mut self) -> Result<Self::FinishSuccess, Self::Error> {
         drop(self.stdin.take());
 
         let status = self.child.wait()?;
