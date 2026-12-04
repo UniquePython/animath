@@ -8,7 +8,10 @@ pub struct Camera {
 }
 
 impl Camera {
-    pub const fn new(pan: Vec2, zoom: Vec2, tilt: Angle) -> Self {
+    pub fn new(pan: impl Into<Vec2>, zoom: impl Into<Vec2>, tilt: Angle) -> Self {
+        let pan = pan.into();
+        let zoom = zoom.into();
+
         assert!(
             zoom.x().is_finite() && zoom.x() > 0.0,
             "Zoom must be a finite positive value"

@@ -10,8 +10,8 @@ pub struct TransformTarget {
 }
 
 impl TransformTarget {
-    pub const fn position(mut self, position: Vec2) -> Self {
-        self.position = Some(position);
+    pub fn position(mut self, position: impl Into<Vec2>) -> Self {
+        self.position = Some(position.into());
         self
     }
 
@@ -20,8 +20,8 @@ impl TransformTarget {
         self
     }
 
-    pub const fn scale(mut self, scale: Vec2) -> Self {
-        self.scale = Some(scale);
+    pub fn scale(mut self, scale: impl Into<Vec2>) -> Self {
+        self.scale = Some(scale.into());
         self
     }
 

@@ -9,11 +9,11 @@ pub struct Transform {
 }
 
 impl Transform {
-    pub const fn new(position: Vec2, rotation: Angle, scale: Vec2) -> Self {
+    pub fn new(position: impl Into<Vec2>, rotation: Angle, scale: impl Into<Vec2>) -> Self {
         Self {
-            position,
+            position: position.into(),
             rotation,
-            scale,
+            scale: scale.into(),
         }
     }
 
