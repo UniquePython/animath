@@ -2,6 +2,7 @@ use std::ops::{Index, IndexMut};
 
 use engine_core::Color;
 
+#[derive(Debug, Clone)]
 pub struct FrameBuffer {
     width: usize,
     height: usize,
@@ -32,6 +33,14 @@ impl FrameBuffer {
 
     pub fn clear(&mut self) {
         self.fill(Color::TRANSPARENT);
+    }
+
+    pub const fn width(&self) -> usize {
+        self.width
+    }
+
+    pub const fn height(&self) -> usize {
+        self.height
     }
 }
 
