@@ -1,9 +1,11 @@
+use crate::functionanim::FunctionAnim;
 use crate::transform::Transform;
 use crate::transformanim::TransformAnim;
 
 #[derive(Debug, Clone, PartialEq)]
 pub enum Animation {
     Single(TransformAnim),
+    Function(FunctionAnim),
     Sequence(Vec<Animation>),
     Parallel(Vec<Animation>),
 }
@@ -12,6 +14,7 @@ impl Animation {
     pub(crate) fn duration(&self) -> f64 {
         match self {
             Self::Single(tanim) => tanim.duration(),
+            Self::Function(fanim) => fanim.duration(),
             Self::Sequence(children) => children.iter().map(Self::duration).sum(),
             Self::Parallel(children) => children.iter().map(Self::duration).fold(0.0, f64::max),
         }
@@ -25,6 +28,7 @@ impl Animation {
 
         match self {
             Self::Single(tanim) => tanim.transform_at(from, elapsed),
+            Self::Function(fanim) => fanim.transform_at(from, elapsed),
             Self::Sequence(children) => {
                 let mut x = elapsed;
                 let mut handoff = from;
