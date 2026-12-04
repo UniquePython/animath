@@ -24,11 +24,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             Transform::default(),
             Style::new(Color::RED),
         ),
-        Animation::Single(TransformAnim::new(
+        TransformAnim::new(
             TransformTarget::default().position(Vec2::new(3.0, 0.0)),
             DURATION,
             Easing::Linear,
-        )),
+        ),
     );
 
     let camera = Camera::new(Vec2::ZERO, Vec2::splat(100.0), Angle::default());

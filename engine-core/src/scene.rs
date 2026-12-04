@@ -11,8 +11,8 @@ pub enum Scene {
 }
 
 impl Scene {
-    pub fn animated(scene: impl Into<Scene>, animation: Animation) -> Self {
-        Self::Animated(Box::new(scene.into()), animation)
+    pub fn animated(scene: impl Into<Scene>, animation: impl Into<Animation>) -> Self {
+        Self::Animated(Box::new(scene.into()), animation.into())
     }
 
     pub fn evaluate(&self, origin: Transform, elapsed: f64) -> Vec<ResolvedObject> {
