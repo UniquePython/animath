@@ -42,6 +42,26 @@ impl FrameBuffer {
     pub const fn height(&self) -> usize {
         self.height
     }
+
+    pub fn to_rgba_bytes(&self) -> Vec<u8> {
+        let capacity = (self.width * self.height)
+            .checked_mul(4)
+            .expect("Framebuffer dimensions too big");
+
+        let mut bytes: Vec<u8> = Vec::with_capacity(capacity);
+
+        for y in 0..self.height {
+            for x in 0..self.width {
+                let color = self[(x, y)];
+                bytes.push(color.r());
+                bytes.push(color.g());
+                bytes.push(color.b());
+                bytes.push(color.a());
+            }
+        }
+
+        bytes
+    }
 }
 
 impl Index<(usize, usize)> for FrameBuffer {
