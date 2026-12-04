@@ -25,6 +25,7 @@ pub use camera::Camera;
 pub use color::Color;
 pub use composition::Composition;
 pub use easing::Easing;
+pub use functionanim::FunctionAnim;
 pub use object::Object;
 pub use resolvedcomposition::ResolvedComposition;
 pub use resolvedobject::ResolvedObject;
