@@ -1,5 +1,5 @@
 use std::f64::consts::PI;
-use std::ops::{Add, AddAssign, Mul, MulAssign, Neg, Sub, SubAssign};
+use std::ops::{Add, AddAssign, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign};
 
 #[derive(Debug, Clone, Copy, PartialEq, PartialOrd, Default)]
 pub struct Angle {
@@ -93,6 +93,20 @@ impl Mul<f64> for Angle {
 impl MulAssign<f64> for Angle {
     fn mul_assign(&mut self, rhs: f64) {
         self.radians *= rhs;
+    }
+}
+
+impl Div<f64> for Angle {
+    type Output = Self;
+
+    fn div(self, rhs: f64) -> Self::Output {
+        Self::rad(self.radians / rhs)
+    }
+}
+
+impl DivAssign<f64> for Angle {
+    fn div_assign(&mut self, rhs: f64) {
+        self.radians /= rhs;
     }
 }
 
