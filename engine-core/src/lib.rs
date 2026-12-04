@@ -5,6 +5,7 @@ mod camera;
 mod color;
 mod composition;
 mod easing;
+mod functionanim;
 mod object;
 mod resolvedcomposition;
 mod resolvedobject;
