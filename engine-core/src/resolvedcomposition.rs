@@ -8,8 +8,11 @@ pub struct ResolvedComposition {
 }
 
 impl ResolvedComposition {
-    pub(crate) const fn new(objects: Vec<ResolvedObject>, camera: Camera) -> Self {
-        Self { objects, camera }
+    pub(crate) fn new(objects: impl IntoIterator<Item = ResolvedObject>, camera: Camera) -> Self {
+        Self {
+            objects: objects.into_iter().collect(),
+            camera,
+        }
     }
 
     pub fn objects(&self) -> &[ResolvedObject] {
