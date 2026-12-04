@@ -37,6 +37,31 @@ impl Vec2 {
         let (sin, cos) = angle.to_rad().sin_cos();
         Self::new(self.x * cos - self.y * sin, self.x * sin + self.y * cos)
     }
+
+    pub fn floor(self) -> Self {
+        Self::new(self.x.floor(), self.y.floor())
+    }
+
+    pub fn ceil(self) -> Self {
+        Self::new(self.x.ceil(), self.y.ceil())
+    }
+
+    pub fn min(self, other: Self) -> Self {
+        Self::new(self.x.min(other.x), self.y.min(other.y))
+    }
+
+    pub fn max(self, other: Self) -> Self {
+        Self::new(self.x.max(other.x), self.y.max(other.y))
+    }
+
+    pub fn dot(self, other: Self) -> f64 {
+        let product = self * other;
+        product.x + product.y
+    }
+
+    pub fn length2(self) -> f64 {
+        self.dot(self)
+    }
 }
 
 impl Vec2 {
@@ -48,7 +73,7 @@ impl Vec2 {
     pub const DOWN: Self = Self::new(0.0, -1.0);
 }
 
-impl Add for Vec2 {
+impl Add<Vec2> for Vec2 {
     type Output = Self;
 
     fn add(self, rhs: Self) -> Self::Output {
@@ -56,14 +81,14 @@ impl Add for Vec2 {
     }
 }
 
-impl AddAssign for Vec2 {
+impl AddAssign<Vec2> for Vec2 {
     fn add_assign(&mut self, rhs: Self) {
         self.x += rhs.x;
         self.y += rhs.y;
     }
 }
 
-impl Sub for Vec2 {
+impl Sub<Vec2> for Vec2 {
     type Output = Self;
 
     fn sub(self, rhs: Self) -> Self::Output {
@@ -71,10 +96,40 @@ impl Sub for Vec2 {
     }
 }
 
-impl SubAssign for Vec2 {
+impl SubAssign<Vec2> for Vec2 {
     fn sub_assign(&mut self, rhs: Self) {
         self.x -= rhs.x;
         self.y -= rhs.y;
+    }
+}
+
+impl Add<f64> for Vec2 {
+    type Output = Self;
+
+    fn add(self, rhs: f64) -> Self::Output {
+        Self::new(self.x + rhs, self.y + rhs)
+    }
+}
+
+impl AddAssign<f64> for Vec2 {
+    fn add_assign(&mut self, rhs: f64) {
+        self.x += rhs;
+        self.y += rhs;
+    }
+}
+
+impl Sub<f64> for Vec2 {
+    type Output = Self;
+
+    fn sub(self, rhs: f64) -> Self::Output {
+        Self::new(self.x - rhs, self.y - rhs)
+    }
+}
+
+impl SubAssign<f64> for Vec2 {
+    fn sub_assign(&mut self, rhs: f64) {
+        self.x -= rhs;
+        self.y -= rhs;
     }
 }
 
@@ -120,5 +175,20 @@ impl DivAssign<f64> for Vec2 {
     fn div_assign(&mut self, rhs: f64) {
         self.x /= rhs;
         self.y /= rhs;
+    }
+}
+
+impl Div<Vec2> for Vec2 {
+    type Output = Self;
+
+    fn div(self, rhs: Vec2) -> Self::Output {
+        Self::new(self.x / rhs.x, self.y / rhs.y)
+    }
+}
+
+impl DivAssign<Vec2> for Vec2 {
+    fn div_assign(&mut self, rhs: Vec2) {
+        self.x /= rhs.x;
+        self.y /= rhs.y;
     }
 }
