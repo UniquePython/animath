@@ -9,9 +9,9 @@ pub struct Composition {
 }
 
 impl Composition {
-    pub fn new(scene: Scene, camera: impl Into<AnimatedCamera>) -> Self {
+    pub fn new(scene: impl Into<Scene>, camera: impl Into<AnimatedCamera>) -> Self {
         Self {
-            scene,
+            scene: scene.into(),
             camera: camera.into(),
         }
     }

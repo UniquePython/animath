@@ -18,12 +18,12 @@ const DURATION: f64 = 4.0;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // A circle, starting at world-space origin, sliding to (3, 0) over DURATION seconds.
-    let scene = Scene::Animated(
-        Box::new(Scene::Object(Object::new(
+    let scene = Scene::animated(
+        Object::new(
             Circle::new(1.0),
             Transform::default(),
             Style::new(Color::RED),
-        ))),
+        ),
         Animation::Single(TransformAnim::new(
             TransformTarget::default().position(Vec2::new(3.0, 0.0)),
             DURATION,
