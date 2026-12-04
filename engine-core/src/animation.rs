@@ -11,6 +11,14 @@ pub enum Animation {
 }
 
 impl Animation {
+    pub fn sequence(animations: impl IntoIterator<Item = Animation>) -> Self {
+        Self::Sequence(animations.into_iter().collect())
+    }
+
+    pub fn parallel(animations: impl IntoIterator<Item = Animation>) -> Self {
+        Self::Parallel(animations.into_iter().collect())
+    }
+
     pub(crate) fn duration(&self) -> f64 {
         match self {
             Self::Single(tanim) => tanim.duration(),
@@ -65,5 +73,17 @@ impl Animation {
                     .fold(from, |acc, child| child.transform_at(acc, elapsed))
             }
         }
+    }
+}
+
+impl From<TransformAnim> for Animation {
+    fn from(tanim: TransformAnim) -> Self {
+        Animation::Single(tanim)
+    }
+}
+
+impl From<FunctionAnim> for Animation {
+    fn from(fanim: FunctionAnim) -> Self {
+        Animation::Function(fanim)
     }
 }
