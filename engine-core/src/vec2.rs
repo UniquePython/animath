@@ -66,6 +66,10 @@ impl Vec2 {
     pub fn length2(self) -> f64 {
         self.dot(self)
     }
+
+    pub fn reciprocal(self) -> Self {
+        Self::new(1.0 / self.x, 1.0 / self.y)
+    }
 }
 
 impl Vec2 {
