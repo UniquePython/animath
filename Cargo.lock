@@ -35,3 +35,14 @@ dependencies = [
  "engine-core",
  "renderer-api",
 ]
+
+[[package]]
+name = "runthrough"
+version = "0.1.0"
+dependencies = [
+ "engine-core",
+ "output-api",
+ "output-ffmpeg",
+ "renderer-api",
+ "renderer-cpu",
+]

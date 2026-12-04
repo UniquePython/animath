@@ -1,0 +1,11 @@
+[package]
+name = "runthrough"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+engine-core = { path = "../engine-core" }
+renderer-api = { path = "../renderer-api" }
+renderer-cpu = { path = "../renderer-cpu" }
+output-api = { path = "../output-api" }
+output-ffmpeg = { path = "../output-ffmpeg" }
