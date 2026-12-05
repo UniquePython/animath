@@ -29,6 +29,21 @@ impl Transform {
         self.scale
     }
 
+    pub fn with_position(mut self, position: impl Into<Vec2>) -> Self {
+        self.position = position.into();
+        self
+    }
+
+    pub const fn with_rotation(mut self, rotation: Angle) -> Self {
+        self.rotation = rotation;
+        self
+    }
+
+    pub fn with_scale(mut self, scale: impl Into<Vec2>) -> Self {
+        self.scale = scale.into();
+        self
+    }
+
     pub(crate) fn compose(self, child: Transform) -> Transform {
         let combined_rotation = self.rotation + child.rotation;
         let combined_scale = self.scale * child.scale;
