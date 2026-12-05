@@ -17,15 +17,15 @@ impl Transform {
         }
     }
 
-    pub const fn position(&self) -> Vec2 {
+    pub const fn position(self) -> Vec2 {
         self.position
     }
 
-    pub const fn rotation(&self) -> Angle {
+    pub const fn rotation(self) -> Angle {
         self.rotation
     }
 
-    pub const fn scale(&self) -> Vec2 {
+    pub const fn scale(self) -> Vec2 {
         self.scale
     }
 
