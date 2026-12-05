@@ -22,13 +22,13 @@ const ORBIT_RADIUS: f64 = ORBIT_DISTANCE - MOON_RADIUS;
 pub fn create() -> Example {
     let earth = Object::new(
         Circle::new(EARTH_RADIUS),
-        Transform::new(0, Angle::default(), 1),
+        Transform::default().with_position(0),
         Style::new(EARTH_COLOR),
     );
 
     let moon = Object::new(
         Circle::new(MOON_RADIUS),
-        Transform::new((0.0, ORBIT_RADIUS), Angle::default(), 1),
+        Transform::default().with_position((0.0, ORBIT_RADIUS)),
         Style::new(MOON_COLOR),
     );
 
