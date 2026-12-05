@@ -18,15 +18,15 @@ impl Object {
         }
     }
 
-    pub(crate) const fn shape(&self) -> Shape {
+    pub(crate) const fn shape(self) -> Shape {
         self.shape
     }
 
-    pub(crate) const fn transform(&self) -> Transform {
+    pub(crate) const fn transform(self) -> Transform {
         self.transform
     }
 
-    pub(crate) const fn style(&self) -> Style {
+    pub(crate) const fn style(self) -> Style {
         self.style
     }
 
