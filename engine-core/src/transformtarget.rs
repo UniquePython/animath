@@ -10,17 +10,17 @@ pub struct TransformTarget {
 }
 
 impl TransformTarget {
-    pub fn position(mut self, position: impl Into<Vec2>) -> Self {
+    pub fn with_position(mut self, position: impl Into<Vec2>) -> Self {
         self.position = Some(position.into());
         self
     }
 
-    pub const fn rotation(mut self, rotation: Angle) -> Self {
+    pub const fn with_rotation(mut self, rotation: Angle) -> Self {
         self.rotation = Some(rotation);
         self
     }
 
-    pub fn scale(mut self, scale: impl Into<Vec2>) -> Self {
+    pub fn with_scale(mut self, scale: impl Into<Vec2>) -> Self {
         self.scale = Some(scale.into());
         self
     }
