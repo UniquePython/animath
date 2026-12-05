@@ -16,11 +16,10 @@ impl AnimatedCamera {
         match &self.animation {
             Some(animation) => {
                 let transform = animation.transform_at(self.camera.transform(), elapsed);
-                Camera::new(
-                    transform.position(),
-                    transform.scale(),
-                    transform.rotation(),
-                )
+                Camera::default()
+                    .with_pan(transform.position())
+                    .with_tilt(transform.rotation())
+                    .with_zoom(transform.scale())
             }
             None => self.camera,
         }

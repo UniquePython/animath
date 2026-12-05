@@ -1,6 +1,6 @@
 use engine_core::{
     Angle, Animation, Camera, Color, Composition, FunctionAnim, Object, Scene, Style, Transform,
-    Vec2, shape::Circle,
+    shape::Circle,
 };
 
 use crate::Example;
@@ -36,8 +36,7 @@ pub fn create() -> Example {
     let solar_system = Scene::Group(vec![Scene::Object(earth), Scene::Object(moon)]);
     let scene = Scene::animated(solar_system, orbit_animation);
 
-    let camera = Camera::new(Vec2::ZERO, 1, Angle::default());
-    let composition = Composition::new(scene, camera);
+    let composition = Composition::new(scene, Camera::default());
 
     Example {
         name: "earth-moon",
