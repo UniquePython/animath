@@ -22,7 +22,10 @@ impl Camera {
         );
 
         Self {
-            transform: Transform::new(pan, tilt, zoom),
+            transform: Transform::default()
+                .with_position(pan)
+                .with_rotation(tilt)
+                .with_scale(zoom),
         }
     }
 

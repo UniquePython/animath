@@ -26,19 +26,18 @@ impl TransformTarget {
     }
 
     pub(crate) fn resolve_at(&self, from: Transform, progress: f64) -> Transform {
-        Transform::new(
-            match self.position {
+        Transform::default()
+            .with_position(match self.position {
                 Some(target) => from.position().lerp(target, progress),
                 None => from.position(),
-            },
-            match self.rotation {
+            })
+            .with_rotation(match self.rotation {
                 Some(target) => from.rotation().lerp(target, progress),
                 None => from.rotation(),
-            },
-            match self.scale {
+            })
+            .with_scale(match self.scale {
                 Some(target) => from.scale().lerp(target, progress),
                 None => from.scale(),
-            },
-        )
+            })
     }
 }

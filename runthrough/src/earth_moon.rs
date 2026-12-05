@@ -34,7 +34,7 @@ pub fn create() -> Example {
 
     let orbit_animation = Animation::Function(FunctionAnim::new(DURATION, |_, elapsed| {
         let angle = 2.0 * std::f64::consts::PI * elapsed / DURATION;
-        Transform::new(0, -Angle::rad(angle), 1)
+        Transform::default().with_rotation(-Angle::rad(angle))
     }));
 
     let solar_system = Scene::Group(vec![Scene::Object(earth), Scene::Object(moon)]);

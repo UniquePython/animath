@@ -9,14 +9,6 @@ pub struct Transform {
 }
 
 impl Transform {
-    pub fn new(position: impl Into<Vec2>, rotation: Angle, scale: impl Into<Vec2>) -> Self {
-        Self {
-            position: position.into(),
-            rotation,
-            scale: scale.into(),
-        }
-    }
-
     pub const fn position(self) -> Vec2 {
         self.position
     }
@@ -52,12 +44,19 @@ impl Transform {
         let rotated_position = scaled_position.rotate(self.rotation);
         let combined_position = self.position + rotated_position;
 
-        Transform::new(combined_position, combined_rotation, combined_scale)
+        Transform::default()
+            .with_position(combined_position)
+            .with_rotation(combined_rotation)
+            .with_scale(combined_scale)
     }
 }
 
 impl Default for Transform {
     fn default() -> Self {
-        Self::new(Vec2::ZERO, Angle::default(), Vec2::ONE)
+        Self {
+            position: Vec2::ZERO,
+            rotation: Angle::default(),
+            scale: Vec2::ONE,
+        }
     }
 }
