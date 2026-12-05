@@ -20,17 +20,13 @@ const ORBIT_DISTANCE: f64 = 300.0;
 const ORBIT_RADIUS: f64 = ORBIT_DISTANCE - MOON_RADIUS;
 
 pub fn create() -> Example {
-    let earth = Object::new(
-        Circle::new(EARTH_RADIUS),
-        Transform::default().with_position(0),
-        Style::new(EARTH_COLOR),
-    );
+    let earth = Object::new(Circle::new(EARTH_RADIUS))
+        .with_transform(Transform::default().with_position(0))
+        .with_style(Style::new(EARTH_COLOR));
 
-    let moon = Object::new(
-        Circle::new(MOON_RADIUS),
-        Transform::default().with_position((0.0, ORBIT_RADIUS)),
-        Style::new(MOON_COLOR),
-    );
+    let moon = Object::new(Circle::new(MOON_RADIUS))
+        .with_transform(Transform::default().with_position((0.0, ORBIT_RADIUS)))
+        .with_style(Style::new(MOON_COLOR));
 
     let orbit_animation = Animation::Function(FunctionAnim::new(DURATION, |_, elapsed| {
         let angle = 2.0 * std::f64::consts::PI * elapsed / DURATION;

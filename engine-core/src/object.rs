@@ -10,11 +10,11 @@ pub struct Object {
 }
 
 impl Object {
-    pub fn new(shape: impl Into<Shape>, transform: Transform, style: Style) -> Self {
+    pub fn new(shape: impl Into<Shape>) -> Self {
         Self {
             shape: shape.into(),
-            transform,
-            style,
+            transform: Transform::default(),
+            style: Style::default(),
         }
     }
 
@@ -28,5 +28,15 @@ impl Object {
 
     pub(crate) const fn style(&self) -> Style {
         self.style
+    }
+
+    pub fn with_transform(mut self, transform: Transform) -> Self {
+        self.transform = transform;
+        self
+    }
+
+    pub fn with_style(mut self, style: Style) -> Self {
+        self.style = style;
+        self
     }
 }
